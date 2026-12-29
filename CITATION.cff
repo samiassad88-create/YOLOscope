@@ -9,8 +9,13 @@ authors:
     orcid: "https://orcid.org/0009-0002-5076-4159"
     affiliation: "School of Electrical and Electronic Engineering, Universiti Sains Malaysia"
 version: "1.2.0"
+doi: "10.5281/zenodo.25767726"
 date-released: "2026-12-29"
 license: AGPL-3.0-only
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25767726"
+    description: "Zenodo DOI"
 repository-code: "https://github.com/samiassad88-create/yoloscope"
 keywords:
   - YOLO

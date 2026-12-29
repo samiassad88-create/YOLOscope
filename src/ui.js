@@ -283,6 +283,7 @@ function filesPanel() {
   <h3>Open a model or project</h3><textarea id="paste" style="min-height:110px" placeholder="Paste a model YAML or a saved project" spellcheck="false">${esc(S.importText)}</textarea>
   <div class="row"><button data-act="open">Open pasted text</button><button data-act="pickfile">Choose a file</button><input type="file" id="file" accept=".yaml,.yml,.json,.txt" hidden></div>
   <h3>Project</h3><p class="dim small">Keeps block ids, notes and the comparison baseline. Your work is also saved in this browser as you go.</p><div class="row"><button data-act="saveproject">Save project</button><button data-copy="project">Copy project</button></div>
+  <h3>How to cite YOLOscope</h3><p class="small">Assad, S. (2026). <i>YOLOscope</i> (Version 1.2.0) [Computer software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25767726" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25767726</a></p><div class="row"><button data-copy="cite">Copy citation</button></div>
   <h3>Reset YOLOscope</h3><p class="dim small">Clears everything this browser saved for YOLOscope: the network, the ledger, test results and settings, and opens a fresh YOLOv8n. Light or dark and Learn or Research stay as they are. Save the project first if you want to keep your work.</p>${S.askReset ? '<div class="alert">This deletes your saved work in this browser and cannot be undone. Reset now?</div><div class="row"><button data-act="resetyes" class="danger">Yes, reset YOLOscope</button><button data-act="resetno">Cancel</button></div>' : '<div class="row"><button data-act="reset" class="danger">Reset YOLOscope</button></div>'}
   <p class="dim small">Targets Ultralytics ${B.TARGET}. Baseline structures come from its model files (AGPL-3.0).</p>`;
 }
@@ -322,7 +323,7 @@ function open(text, filename) {
     const { graph, warnings } = B.importYAML(text, { filename, name: filename ? undefined : 'Imported model' }); S.importText = ''; load(graph, graph, graph.name); say(['Model opened', ...warnings].join('. '), !ev.ok);
   } catch (e) { S.importText = text.length < 200000 ? text : ''; say(`Not opened: ${e.message}`, true); panel(); }
 }
-async function copy(what) { const t = { yaml: () => B.exportYAML(G()), verify: () => B.verifyScript(G()), project: pack }[what](); try { await navigator.clipboard.writeText(t); say('Copied'); } catch { if (what === 'yaml') $('yaml').select(); say('Copying was blocked by the browser. Select the text and copy it.', true); } }
+async function copy(what) { const t = { yaml: () => B.exportYAML(G()), verify: () => B.verifyScript(G()), project: pack, cite: () => 'Assad, S. (2026). YOLOscope (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25767726' }[what](); try { await navigator.clipboard.writeText(t); say('Copied'); } catch { if (what === 'yaml') $('yaml').select(); say('Copying was blocked by the browser. Select the text and copy it.', true); } }
 
 /* ---------- events ---------- */
 const num = v => { const t = String(v).trim(); return t === '' ? null : Number(t); };

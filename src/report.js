@@ -45,7 +45,7 @@ function latex(doc) {
     else if (p.steps) { files.push([`tables/${p.steps.id}.tex`, stepsTex(p.steps)]); out.push(`\\input{tables/${p.steps.id}}\n`); }
     else if (p.fig) out.push(`\\begin{figure}[H]\n\\centering\n\\includegraphics[width=${p.fig.width || 1}\\linewidth,height=0.72\\textheight,keepaspectratio]{${p.fig.file}}\n\\caption{${tx(p.fig.caption)}}\\label{fig:${p.fig.id}}\n\\end{figure}\n`);
   }
-  const pre = `% Written by YOLOscope. Compile with pdflatex, twice, or upload the whole folder to Overleaf.
+  const pre = `% Written by YOLOscope (https://doi.org/10.5281/zenodo.25767726). Compile with pdflatex, twice, or upload the whole folder to Overleaf.
 \\documentclass[11pt,a4paper]{article}
 \\usepackage[utf8]{inputenc}
 \\usepackage[T1]{fontenc}

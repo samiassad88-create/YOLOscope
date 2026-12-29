@@ -1,5 +1,7 @@
 # YOLOscope
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767726.svg)](https://doi.org/10.5281/zenodo.25767726)
+
 Take a YOLO detector apart, change it, check every change against Ultralytics, run your trained model on real images and test sets, train on a GPU, and write the report.
 
 YOLOscope runs in your browser. Nothing is uploaded: your images, labels and models stay on your computer. A small Python helper adds live checks in Ultralytics, training and testing on your own GPU machine.
@@ -46,9 +48,9 @@ The full user manual, for beginners to advanced users, is in [`docs/user-manual.
 
 ## How to cite
 
-If YOLOscope helps your work, please cite it. GitHub shows the citation under **Cite this repository**, and the DOI is on Zenodo.
+If YOLOscope helps your work, please cite it. GitHub shows the citation under **Cite this repository**.
 
-> Assad, S. (2026). *YOLOscope* (Version 1.2.0) [Computer software]. https://doi.org/10.5281/zenodo.XXXXXXX
+> Assad, S. (2026). *YOLOscope* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25767726
 
 ## Use of AI
 
