@@ -1,0 +1,57 @@
+THE PYTHON HELPER OF YOLOSCOPE
+
+YOLOscope runs in a browser, and a browser cannot run PyTorch. The helper, bench_server.py, does that work on your own
+computer or on your GPU pod. It also serves YOLOscope page, so that the page can talk to it.
+
+With the helper, YOLOscope:
+  - builds every change in Ultralytics and shows the real parameters, sizes and GFLOPs next to its own numbers
+  - opens best.pt files directly in the Image tab (it turns them into ONNX for you)
+  - measures any CNN as a backbone (Model tab, Replace the backbone, Use any other CNN)
+  - opens any model that your Ultralytics has (Model tab, Load from Ultralytics): YOLOv3 to YOLO26 and RT-DETR,
+    with their segmentation, pose, OBB and classification versions. Blocks YOLOscope has no formulas for are
+    measured in PyTorch, with the layers inside them. Nothing is downloaded, except the ImageNet weights of the
+    one model with a torchvision backbone (yolo11-cls-resnet18).
+  - trains and tests networks (Files tab), and puts the curves, the test scores and the ledger results in YOLOscope
+
+Without the helper, YOLOscope works as before.
+
+
+ON YOUR LAPTOP
+
+1. Once:      pip install ultralytics pycocotools          (add timm if you use timm backbones)
+2. In this folder (the one with index.html):
+              python bench_server.py
+3. Your browser opens YOLOscope. If it does not, open the address that the helper prints.
+   Keep the helper window open while you work. Stop it with Ctrl+C.
+
+
+ON A GPU POD (RunPod or similar)
+
+1. Copy this whole folder to the pod and unpack it there.
+2. On the pod, in this folder:
+              python bench_server.py --no-browser
+3. On your laptop, open a tunnel to the pod. Use the SSH command of your pod and add -L 8000:localhost:8000, such as:
+              ssh -L 8000:localhost:8000 root@<pod address> -p <port> -i ~/.ssh/id_ed25519
+4. On your laptop, open the address that the helper printed on the pod (http://localhost:8000/#token=...).
+
+The training then runs on the pod's GPU. The dataset path that you write in the Files tab is a path on the pod, such as
+/workspace/phd/streams/07_archsweep/data/hripcb/data.yaml
+
+If your pod gives no SSH, start the helper with --host 0.0.0.0 and use the pod's HTTP port address, adding
+#token=... from the printed address. Then anyone who has that full address can run code on the pod: do not share it.
+
+
+FILES ON THE POD
+
+With the helper connected, every "Add" button of YOLOscope shows the files on the helper's computer, not on your laptop.
+"From this laptop instead" in that list still opens your laptop's files. The helper shares /workspace if it exists, or
+else your home folder. To share other folders:   python bench_server.py --no-browser --files /workspace /data
+
+
+GOOD TO KNOW
+
+- The token in the address is the key. Without it the helper refuses every request.
+- The helper runs the Python code that you put into YOLOscope (your own modules and backbones). Use it only on your
+  own machines.
+- Training jobs and converted files are kept in ~/.bench-helper. You can delete that folder when no job is running.
+- The helper was tested with Ultralytics 8.4.263 and 8.3.63, on CPU. It has not been tested on a GPU pod.

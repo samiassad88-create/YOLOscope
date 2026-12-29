@@ -1,0 +1,24 @@
+{
+  "title": "YOLOscope",
+  "upload_type": "software",
+  "version": "1.2.0",
+  "license": "AGPL-3.0-only",
+  "description": "<p>A browser tool to take YOLO detectors apart, change them, check every change against Ultralytics, run trained models on images and test sets, train on a GPU through a small Python helper, and write reports in LaTeX and Markdown. It also has a Learn mode for teaching. Developed with AI assistance (Claude, Anthropic); see the user manual for the statement on the use of AI.</p>",
+  "creators": [
+    {
+      "name": "Assad, Sami",
+      "orcid": "0009-0002-5076-4159",
+      "affiliation": "School of Electrical and Electronic Engineering, Universiti Sains Malaysia, Malaysia; Department of Electrical and Electronics Engineering, Australian University, Kuwait"
+    }
+  ],
+  "keywords": [
+    "YOLO",
+    "object detection",
+    "computer vision",
+    "deep learning",
+    "neural network visualization",
+    "ablation study",
+    "industrial defect detection",
+    "education"
+  ]
+}

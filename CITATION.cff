@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "YOLOscope"
+abstract: "A browser tool to take YOLO detectors apart, change them, check every change against Ultralytics, run trained models on images and test sets, train on a GPU through a small Python helper, and write reports. It also has a Learn mode for teaching."
+type: software
+authors:
+  - family-names: "Assad"
+    given-names: "Sami"
+    orcid: "https://orcid.org/0009-0002-5076-4159"
+    affiliation: "School of Electrical and Electronic Engineering, Universiti Sains Malaysia"
+version: "1.2.0"
+date-released: "2026-12-29"
+license: AGPL-3.0-only
+repository-code: "https://github.com/samiassad88-create/yoloscope"
+keywords:
+  - YOLO
+  - object detection
+  - computer vision
+  - deep learning
+  - neural network visualization
+  - ablation study
+  - industrial defect detection
+  - education

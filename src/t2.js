@@ -1,0 +1,9 @@
+const fs=require('fs');const V=new Function(fs.readFileSync(__dirname+'/vision.js','utf8')+';return Vision')();let bad=0;const T=(n,c)=>{if(!c)bad++;console.log(c?'PASS':'FAIL',n)},E=(t,r)=>{try{V.parseLabels(t);return false}catch(e){return r.test(e.message)}};
+T('labels',V.parseLabels('0 .5 .5 .1 .2\r\n\n3 0.1 0.1 0.05 0.05 0.9\n').length===2);T('empty',V.parseLabels('').length===0);T('polygon',(l=>Math.abs(l.w-.2)<1e-9&&Math.abs(l.y-.25)<1e-9)(V.parseLabels('1 .1 .2 .3 .2 .3 .3 .1 .3')[0]));
+T('pixels refused',E('0 120 300 40 40',/Label line 1.*pixels/));T('text refused',E('0 .5 .5 .1 .1\nmouse .1 .1 .1 .1',/line 2/));T('short refused',E('0 .5 .5',/four numbers/));T('negative class',E('-1 .5 .5 .1 .1',/class/));T('zero size',E('0 .5 .5 0 .1',/no size/));
+const b=(x,y,s,c,p)=>({x0:x,y0:y,x1:x+s,y1:y+s,cls:c,conf:p});T('iou',Math.abs(V.iou(b(0,0,10),b(5,0,10))-1/3)<1e-9);
+let j=V.judge([b(0,0,10,0),b(100,0,10,1),b(200,0,10,2),b(300,0,10,3)],[b(0,1,10,0,.9),b(0,0,10,0,.8),b(100,0,10,5,.7),b(206,0,10,2,.6),b(500,0,10,3,.5)],.5);
+T('states',j.labels.map(l=>l.state).join()==='found,class,loose,missed');T('double and false alarm',j.extra.length===2&&j.extra[0].twice&&!j.extra[1].twice);T('precision recall',j.precision===.2&&j.recall===.25);
+T('two labels one box',V.judge([b(0,0,10,0),b(1,0,10,0)],[b(0,0,10,0,.9)],.5).labels.map(l=>l.state).join()==='found,missed');
+const s=V.fit(2777,2138,640).r,bx=b(0,0,60);T('spec table 640',[4,8,16,32].map(k=>V.cells(bx,s,k).toFixed(2)).join()==='3.46,1.73,0.86,0.43');T('spec table 1280',[4,8,16,32].map(k=>V.cells(bx,V.fit(2777,2138,1280).r,k).toFixed(2)).join()==='6.91,3.46,1.73,0.86');
+T('status',V.status(2)==='clear'&&V.status(1)==='risk'&&V.status(.99)==='lost');T('tiles',V.tiles(640,640,640)===1&&V.tiles(2777,2138,640)===24);console.log('tiles',V.tiles(2777,2138,640),'bad',bad);
